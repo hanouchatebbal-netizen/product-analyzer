@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Smart Product Analyzer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#0b4f7a,#1e90ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  background: white;
+  width: 95%;
+  max-width: 420px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+h2 {
+  text-align: center;
+  color: #0b4f7a;
+}
+
+label {
+  margin-top: 10px;
+  display: block;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background: #0b4f7a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 15px;
+  background: #f2f6ff;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.good { color: green; font-weight: bold; }
+.mid { color: orange; font-weight: bold; }
+.bad { color: red; font-weight: bold; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>🔍 Product Analyzer</h2>
+
+  <label>🔗 رابط المنتج</label>
+  <input id="link" placeholder="ضع رابط Temu / AliExpress">
+
+  <label>💵 سعر المنتج بالدولار</label>
+  <input id="price" type="number" placeholder="مثال: 15">
+
+  <button onclick="analyze()">حلّل المنتج</button>
+
+  <div class="result" id="result">
+    أدخل الرابط والسعر لتحليل المنتج
+  </div>
+</div>
+
+<script>
+function analyze() {
+  const link = document.getElementById("link").value.toLowerCase();
+  const price = parseFloat(document.getElementById("price").value);
+
+  if (!link || isNaN(price) || price <= 0) {
+    alert("أدخل الرابط والسعر بشكل صحيح");
+    return;
+  }
+
+  // تحليل نوع المنتج من الرابط (تقديري)
+  let risk = "منخفض";
+  let safety = 8;
+  let quality = 7;
+  let delivery = 7;
+
+  if (link.includes("battery") || link.includes("bluetooth")) {
+    risk = "متوسط";
+    safety = 6;
+    delivery = 6;
+  }
+
+  if (link.includes("cosmetic")) {
+    risk = "مرتفع";
+    safety = 4;
+  }
+
+  // تقييم السعر مقابل الجودة
+  let priceQuality;
+  if (price <= 12) {
+    priceQuality = "جيد جدًا";
+  } else if (price <= 25) {
+    priceQuality = "مقبول";
+  } else {
+    priceQuality = "ضعيف";
+  }
+
+  // الخلاصة
+  let recommendation =
+    safety >= 7 && quality >= 7
+      ? "<span class='good'>🟢 ننصح به</span>"
+      : safety >= 5
+      ? "<span class='mid'>🟡 اطلب بحذر</span>"
+      : "<span class='bad'>🔴 لا ننصح به</span>";
+
+  document.getElementById("result").innerHTML = `
+    🔐 الأمان: ${safety}/10<br>
+    🎧 الجودة: ${quality}/10<br>
+    🚚 سرعة الوصول: ${delivery}/10<br>
+    ⚠️ مستوى المخاطرة: ${risk}<br>
+    💰 السعر مقابل الجودة: ${priceQuality}<br><br>
+    ${recommendation}
+  `;
+}
+</script>
+
+</body>
+</html>
+first version
